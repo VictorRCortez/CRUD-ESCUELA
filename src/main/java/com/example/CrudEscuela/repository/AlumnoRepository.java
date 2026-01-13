@@ -14,6 +14,11 @@ import org.springframework.stereotype.Repository;
  */
 
 @Repository
+
+//Es donde crea el objeto AlumnoRepository que ya sepa como save, find, edit, delete alumonos en la db, sin escribir in linea de sql como INSERT INTO .. 
+//extens JpaRepositoy , aqui es donde ocurre la magia, los metodos de save(), find() ... delete()
+//Entidad Alumno
+//Intger - id llave primaria de la tabla alumno 
 public interface AlumnoRepository  extends JpaRepository <Alumno, Integer > { 
     
 }

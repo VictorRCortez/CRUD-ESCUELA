@@ -10,23 +10,35 @@ import jakarta.persistence.*;
  *
  * @author vrcortez
  */
+//Anotacion para decir esta clase es un tabla
 @Entity
+
+//Anotacion para crear la table alumnos
 @Table(name = "alumnos")
 public class Alumno {
 
+    //Define el id unico y autocremental
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
+    
+    //Define el nombre
+    //Anotacion para definir las reglas y restricciones a la columna nombre
     @Column(nullable = false, length = 100)
     private String nombre;
-
+    
+    //Define el apellido 
+    //Anotacion para definir las reglas y restricciones a la columna apellido
     @Column(nullable = false, length = 100)
     private String apellido;
 
-    @Column(nullable = false, length = 8)
+    //Define el telefono
+    //Anotacion para definir las reglas y restricciones a la columna telefono
+    @Column(nullable = false, unique= true, length = 8)
     private String telefono;
 
+    //Define la direccion
+    //Anotacion para definir las reglas y restricciones a la columna direccion
     @Column(nullable = false, length = 100)
     private String direccion;
 

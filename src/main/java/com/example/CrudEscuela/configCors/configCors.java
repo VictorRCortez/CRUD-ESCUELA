@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-
 /**
  *
  * @author vrcortez
@@ -17,16 +16,17 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class configCors {
 
+//    
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/alumnos/**")
-                        .allowedOrigins("http://127.0.0.1:8081") 
+                registry.addMapping("/api/alumnos/**")
+                        //Dejo que mi aplicación en el puerto 8081, entre a mi base de datos de alumnos para hacer cualquier operación CRUD.
+                        .allowedOrigins("http://127.0.0.1:8081")
                         .allowedMethods("GET", "POST", "PUT", "DELETE");
             }
         };
     }
 }
-

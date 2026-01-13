@@ -20,20 +20,24 @@ import com.example.CrudEscuela.repository.AlumnoRepository;
 public class AlumnoService {
  
     @Autowired
+    //Referecia al repository para poder usar todos los metodos de sava(), find, ... etc            
     AlumnoRepository alumnoRepository;
     
+    //Metodo para obetener la lista de alumnos
     public List<Alumno> getAlumnos(){
     return alumnoRepository.findAll();
 }
-    
+    //Metodo para obetener por id la lista de alumnos
     public Optional<Alumno> getAlumnos(Integer id){
         return alumnoRepository.findById(id);
     }
     
+    //Metodo para guardar o actualizar alumno
     public void saveOrUpdate(Alumno alumno){
         alumnoRepository.save(alumno);
     }
     
+    //Metodo elimnar a un alumno por id
     public void delete(Integer id){
         alumnoRepository.deleteById(id);
     }

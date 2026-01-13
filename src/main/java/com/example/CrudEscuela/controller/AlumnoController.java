@@ -9,6 +9,8 @@ import com.example.CrudEscuela.service.AlumnoService;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,30 +24,38 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author vrcortez
  */
-//anotacion 
+//anotacion controlador de API
 @RestController()
-@RequestMapping(path = "alumnos")
+//Define la ruta
+@RequestMapping(path = "/api/alumnos")
 
 public class AlumnoController {
 
+    //Inyeccion  de dependencias
     @Autowired
+    //Intancia del alumnoService 
     private AlumnoService alumnoService;
 
+    //Anotacion para exponer el servivio y retornar
     @GetMapping
     public List<Alumno> getAll() {
         return alumnoService.getAlumnos();
     }
 
+    //Anotacion para exponer el servicio y retornar un alumno por id
     @GetMapping("/{id}")
     public Optional<Alumno> getByAlumno(@PathVariable("id") Integer id) {
         return alumnoService.getAlumnos(id);
     }
 
+    //Anotacion para exponer el servicio y  para recibir y crear nuevo datos 
     @PostMapping
-    public void saveUpdate(@RequestBody Alumno alumno) {
+    public ResponseEntity<String> saveUpdate(@RequestBody Alumno alumno) {
         alumnoService.saveOrUpdate(alumno);
+        return new ResponseEntity<>("Alumno guardado correctamente", HttpStatus.CREATED);
     }
 
+    //Anotacion para exponer el servicio y eliminar un alumno por el id 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable("id") Integer id) {
         alumnoService.delete(id);
