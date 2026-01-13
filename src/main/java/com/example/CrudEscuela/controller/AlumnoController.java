@@ -23,9 +23,8 @@ import org.springframework.web.bind.annotation.RestController;
  * @author vrcortez
  */
 //anotacion 
-@CrossOrigin(origins = "http://127.0.0.1:8081")
 @RestController()
-@RequestMapping(path = "api/alumnos")
+@RequestMapping(path = "alumnos")
 
 public class AlumnoController {
 
